@@ -9,12 +9,14 @@
   ],
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "npm run build --prefix client",
+    "build:client": "npm run build --prefix client",
     "lint": "eslint .",
     "preview": "vite preview",
     "server": "nodemon server/server.js",
-    "client": "npm run dev",
-    "start": "concurrently \"npm run server\" \"npm run client\""
+    "client": "npm run client --prefix client",
+    "start": "concurrently \"npm run server\" \"npm run client\"",
+    "start:prod": "node server/server.js"
   },
   "dependencies": {
     "axios": "^1.15.0",

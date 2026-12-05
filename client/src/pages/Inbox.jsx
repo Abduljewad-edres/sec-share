@@ -5,12 +5,12 @@ import FilePreview from '../components/FilePreview';
 const formatDate = (d) =>
   d
     ? new Date(d).toLocaleDateString(undefined, {
-        month: 'short',
-        day: 'numeric',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-      })
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+    })
     : '—';
 
 const formatSize = (b = 0) =>
@@ -64,7 +64,7 @@ const Inbox = () => {
       setItems((prev) =>
         prev.map((i) => (i.share_id === shareId ? { ...i, seen: 1 } : i))
       );
-    } catch {}
+    } catch { }
   };
 
   // Open / Preview what was sent
@@ -94,7 +94,7 @@ const Inbox = () => {
       const next = new Set(prev).add(item.share_id);
       try {
         localStorage.setItem('sec_downloaded_shares', JSON.stringify([...next]));
-      } catch {}
+      } catch { }
       return next;
     });
 

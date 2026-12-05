@@ -1,0 +1,16 @@
+# Render Blueprint — single web service serving API + built React client
+services:
+  - type: web
+    name: sec-share
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build --prefix client
+    startCommand: node server/server.js
+    healthCheckPath: /
+    envVars:
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: NODE_VERSION
+        value: 22
