@@ -14,7 +14,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "server": "nodemon server/server.js",
-    "client": "npm run client --prefix client",
+    "client": "npm run dev --prefix client",
     "start": "concurrently \"npm run server\" \"npm run client\"",
     "start:prod": "node server/server.js"
   },

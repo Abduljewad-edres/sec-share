@@ -6,7 +6,7 @@ services:
     plan: free
     buildCommand: npm install && npm run build --prefix client
     startCommand: node server/server.js
-    healthCheckPath: /
+    healthCheckPath: /api/health
     envVars:
       - key: MONGO_URI
         sync: false

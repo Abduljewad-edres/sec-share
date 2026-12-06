@@ -60,7 +60,7 @@ export const shareFile = async (req, res) => {
     const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
     await createShareToken(id, token, expiresAt);
 
-    const link = `${req.protocol}://${req.get('host')}/share/${token}`;
+    const link = `${req.protocol}://${req.get('host')}/api/files/shared/${token}`;
     res.json({ link, token });
   } catch (err) {
     res.status(500).json({ message: 'Server error' });

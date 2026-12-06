@@ -31,7 +31,8 @@ export const shareWithUsers = async (req, res) => {
       await createFileShare(fileId, senderId, uid, message);
 
       // Send email notification
-      const dashboardLink = `${process.env.APP_URL || 'http://localhost:5173'}/inbox`;
+      const baseUrl = process.env.APP_URL || `${req.protocol}://${req.get('host')}`;
+      const dashboardLink = `${baseUrl}/inbox`;
       try {
         await sendShareNotification({
           toEmail: recipient.email,
