@@ -123,8 +123,8 @@ const Inbox = () => {
           <p>Nothing here yet. When someone shares a file with you, it will appear here.</p>
         </div>
       ) : (
-        <div className="file-table">
-          <div className="file-table-head" style={{ gridTemplateColumns: '1.4fr 1fr auto auto' }}>
+        <div className="file-table inbox-table">
+          <div className="file-table-head">
             <span>File</span>
             <span>From</span>
             <span>Date</span>
@@ -138,7 +138,6 @@ const Inbox = () => {
               <div
                 key={item.share_id}
                 className={`file-row${!item.seen ? ' file-row-unread' : ''}`}
-                style={{ gridTemplateColumns: '1.4fr 1fr auto auto' }}
               >
                 {/* File info */}
                 <div className="file-info">

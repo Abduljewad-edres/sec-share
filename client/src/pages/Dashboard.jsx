@@ -25,6 +25,7 @@ const Dashboard = () => {
   const [onlineResult, setOnlineResult] = useState(null);
   const [searching, setSearching]       = useState(false);
   const [sideTab, setSideTab] = useState('notebook');
+  const [sideOpen, setSideOpen] = useState(false);
 
   const fetchFiles = async () => {
     try { const res = await api.get('/files'); setFiles(res.data); }
@@ -53,13 +54,37 @@ const Dashboard = () => {
 
   return (
     <div className="dashboard-layout">
+      {/* ── Mobile Sidebar Toggle ── */}
+      <div className="mobile-sidebar-bar">
+        <button
+          type="button"
+          className={`btn btn-sm ${sideOpen && sideTab === 'notebook' ? 'btn-primary' : 'btn-ghost'}`}
+          onClick={() => {
+            if (sideOpen && sideTab === 'notebook') setSideOpen(false);
+            else { setSideTab('notebook'); setSideOpen(true); }
+          }}
+        >
+          📓 Notebook
+        </button>
+        <button
+          type="button"
+          className={`btn btn-sm ${sideOpen && sideTab === 'people' ? 'btn-primary' : 'btn-ghost'}`}
+          onClick={() => {
+            if (sideOpen && sideTab === 'people') setSideOpen(false);
+            else { setSideTab('people'); setSideOpen(true); }
+          }}
+        >
+          👥 People
+        </button>
+      </div>
+
       {/* ── Left Sidebar ── */}
-      <aside className="left-sidebar">
+      <aside className={`left-sidebar${sideOpen ? ' mobile-open' : ''}`}>
         <div className="sidebar-tabs">
           <button className={`sidebar-tab${sideTab==='notebook'?' active':''}`}
-            onClick={() => setSideTab('notebook')} title="Notebook">📓</button>
+            onClick={() => setSideTab('notebook')} title="Notebook">📓 <span>Notebook</span></button>
           <button className={`sidebar-tab${sideTab==='people'?' active':''}`}
-            onClick={() => setSideTab('people')} title="People">👥</button>
+            onClick={() => setSideTab('people')} title="People">👥 <span>People</span></button>
         </div>
         <div className="sidebar-content">
           {sideTab === 'notebook' ? <Notebook /> : <People />}

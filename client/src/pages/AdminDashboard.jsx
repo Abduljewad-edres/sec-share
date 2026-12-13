@@ -71,13 +71,13 @@ const AdminDashboard = () => {
       {loading ? (
         <div className="empty-state"><span className="spinner" style={{width:32,height:32}} /></div>
       ) : tab === 'users' ? (
-        <div className="file-table">
-          <div className="file-table-head" style={{gridTemplateColumns:'1fr auto auto auto'}}>
+        <div className="file-table admin-users-table">
+          <div className="file-table-head">
             <span>Email</span><span>Files</span><span>Joined</span><span>Actions</span>
           </div>
           {users.length === 0 && <div className="empty-state"><p>No users yet.</p></div>}
           {users.map(u => (
-            <div key={u.id} className="file-row" style={{gridTemplateColumns:'1fr auto auto auto'}}>
+            <div key={u.id} className="file-row">
               <div className="file-info">
                 <div className="file-icon">👤</div>
                 <span className="file-name">{u.email}</span>
@@ -91,13 +91,13 @@ const AdminDashboard = () => {
           ))}
         </div>
       ) : (
-        <div className="file-table">
-          <div className="file-table-head" style={{gridTemplateColumns:'1fr auto auto auto auto'}}>
+        <div className="file-table admin-files-table">
+          <div className="file-table-head">
             <span>File</span><span>Owner</span><span>Size</span><span>Date</span><span>Actions</span>
           </div>
           {files.length === 0 && <div className="empty-state"><p>No files yet.</p></div>}
           {files.map(f => (
-            <div key={f.id} className="file-row" style={{gridTemplateColumns:'1fr auto auto auto auto'}}>
+            <div key={f.id} className="file-row">
               <div className="file-info">
                 <div className="file-icon">📎</div>
                 <span className="file-name">{f.name}</span>
