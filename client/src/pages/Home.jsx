@@ -70,7 +70,7 @@ const Home = () => {
           <div className="hero-copy">
             <span className="hero-badge">
               <span className="pulse-dot" />
-              Private Cloud Vault &amp; Secure Sharing
+              Private Cloud Vault 
             </span>
 
             <h1>
