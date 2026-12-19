@@ -24,8 +24,14 @@ const app = express();
 app.set('trust proxy', 1);
 const PORT = process.env.PORT || 5000;
 
+const allowedOrigins = process.env.CLIENT_URL
+  ? process.env.CLIENT_URL.split(',')
+      .map((url) => url.trim().replace(/\/+$/, ''))
+      .filter(Boolean)
+  : null;
+
 app.use(cors({
-  origin: process.env.CLIENT_URL ? process.env.CLIENT_URL.split(',') : true,
+  origin: allowedOrigins && allowedOrigins.length > 0 ? allowedOrigins : true,
   credentials: true,
 }));
 app.use(express.json());

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import api from '../services/api';
+import api, { resolveAssetUrl } from '../services/api';
 
 const People = () => {
   const [users, setUsers]       = useState([]);
@@ -70,7 +70,7 @@ const People = () => {
             <div key={req.id} className="person-row">
               <div className="person-avatar">
                 {req.sender_avatar
-                  ? <img src={req.sender_avatar} alt="" />
+                  ? <img src={resolveAssetUrl(req.sender_avatar)} alt="" />
                   : <span>{(req.sender_name || req.sender_email)[0].toUpperCase()}</span>
                 }
               </div>
@@ -103,7 +103,7 @@ const People = () => {
                 <div key={u.id} className="person-row">
                   <div className="person-avatar">
                     {u.avatar
-                      ? <img src={u.avatar} alt="" />
+                      ? <img src={resolveAssetUrl(u.avatar)} alt="" />
                       : <span>{initials(u)}</span>
                     }
                   </div>

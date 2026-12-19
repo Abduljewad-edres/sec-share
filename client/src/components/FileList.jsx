@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import api from '../services/api';
+import api, { buildApiUrl } from '../services/api';
 import ShareModal from './ShareModal';
 import FilePreview from './FilePreview';
 
@@ -32,7 +32,7 @@ const FileList = ({ files, onDelete }) => {
 
   const downloadUrl = (id) => {
     const token = localStorage.getItem('token');
-    return `/api/files/download/${id}?token=${token}`;
+    return buildApiUrl(`/files/download/${id}?token=${token}`);
   };
 
   const handleDelete = async (id) => {

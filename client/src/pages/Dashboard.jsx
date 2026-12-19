@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
-import api from '../services/api';
+import api, { resolveAssetUrl } from '../services/api';
 import FileUpload from '../components/FileUpload';
 import FileList from '../components/FileList';
 import Notebook from '../components/Notebook';
@@ -96,7 +96,7 @@ const Dashboard = () => {
         <div className="welcome-header">
           <div className="welcome-left">
             {user?.avatar
-              ? <img src={user.avatar} alt="avatar" className="welcome-avatar" />
+              ? <img src={resolveAssetUrl(user.avatar)} alt="avatar" className="welcome-avatar" />
               : <div className="welcome-avatar-initials">{initials}</div>
             }
             <div>

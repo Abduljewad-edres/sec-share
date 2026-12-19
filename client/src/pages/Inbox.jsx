@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import api from '../services/api';
+import api, { buildApiUrl } from '../services/api';
 import FilePreview from '../components/FilePreview';
 
 const formatDate = (d) =>
@@ -42,7 +42,7 @@ const Inbox = () => {
 
   const downloadUrl = (id) => {
     const token = localStorage.getItem('token');
-    return `/api/files/download/${id}?token=${token}`;
+    return buildApiUrl(`/files/download/${id}?token=${token}`);
   };
 
   useEffect(() => {

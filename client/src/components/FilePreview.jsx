@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { buildApiUrl } from '../services/api';
 
 const IMAGE_EXT = ['jpg', 'jpeg', 'png', 'gif', 'svg', 'webp'];
 const VIDEO_EXT = ['mp4', 'webm', 'ogg'];
@@ -19,12 +20,12 @@ const getType = (name = '') => {
 // Build authenticated preview URL using token from localStorage
 const previewUrl = (fileId) => {
   const token = localStorage.getItem('token');
-  return `/api/files/preview/${fileId}?token=${token}`;
+  return buildApiUrl(`/files/preview/${fileId}?token=${token}`);
 };
 
 const downloadUrl = (fileId) => {
   const token = localStorage.getItem('token');
-  return `/api/files/download/${fileId}?token=${token}`;
+  return buildApiUrl(`/files/download/${fileId}?token=${token}`);
 };
 
 const FilePreview = ({ file, onClose }) => {
